@@ -9,6 +9,7 @@ const TEXT_MODEL_DESCRIPTIONS: Record<(typeof TEXT_MODEL_VALUES)[number], string
   'gpt-6.2-sol': 'gpt-6.2 主力文本模型。',
   'gpt-6-astra': 'gpt-6 顶级旗舰文本模型。',
   'gpt-6.1-sol': 'gpt-6.1 进阶主力文本模型。',
+  'gpt-6.1-terra': 'gpt-6.1 均衡型文本模型。',
   'gpt-6-sol': 'gpt-6 主力文本模型。',
   'gpt-6-luna': 'gpt-6 高效文本模型。',
   'gpt-5.6-sol': 'gpt-5.6 高性能文本模型。',

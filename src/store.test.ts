@@ -4275,7 +4275,7 @@ describe('agent text model selection', () => {
     useStore.setState({
       settings: normalizeSettings({
         ...settings,
-        textModel: 'gpt-5.6-terra',
+        textModel: 'gpt-6.1-terra',
         profiles: settings.profiles.map((profile) => profile.id === settings.agentTextProfileId ? { ...profile, reasoningEffort } : profile),
       }),
     })
@@ -4289,7 +4289,7 @@ describe('agent text model selection', () => {
     await submitAgentMessage()
     await vi.waitFor(() => expect(callAgentResponsesApi).toHaveBeenCalledTimes(1))
 
-    expect(vi.mocked(callAgentResponsesApi).mock.calls[0][0].profile.model).toBe('gpt-5.6-terra')
+    expect(vi.mocked(callAgentResponsesApi).mock.calls[0][0].profile.model).toBe('gpt-6.1-terra')
     expect(vi.mocked(callAgentResponsesApi).mock.calls[0][0].profile.reasoningEffort).toBe(reasoningEffort)
   })
 })

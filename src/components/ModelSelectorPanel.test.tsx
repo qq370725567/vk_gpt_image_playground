@@ -38,9 +38,10 @@ describe('ModelSelectorPanel', () => {
     expect(document.body.textContent).toContain('gpt-6.2-astra\ngpt-6.2 顶级旗舰文本模型。')
 
     act(() => triggers[1].dispatchEvent(new MouseEvent('click', { bubbles: true })))
-    act(() => container.querySelector<HTMLElement>('[data-option-value="gpt-6.2-sol"]')!.click())
-    expect(triggers[1].textContent).toBe('gpt-6.2-sol')
-    expect(getEffectiveAgentTextProfile(useStore.getState().settings)?.model).toBe('gpt-6.2-sol')
+    act(() => container.querySelector<HTMLElement>('[data-option-value="gpt-6.1-terra"]')!.click())
+    expect(triggers[1].textContent).toBe('gpt-6.1-terra')
+    const restored = normalizeSettings(JSON.parse(JSON.stringify(useStore.getState().settings)))
+    expect(getEffectiveAgentTextProfile(restored)?.model).toBe('gpt-6.1-terra')
 
     act(() => root.unmount())
   })
