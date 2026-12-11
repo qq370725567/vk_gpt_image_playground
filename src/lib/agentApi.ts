@@ -1,4 +1,5 @@
 import { DEFAULT_AGENT_MAX_TOOL_ROUNDS, DEFAULT_STREAM_PARTIAL_IMAGES, type ApiProfile, type AppSettings, type ResponsesApiResponse, type ResponsesOutputItem, type TaskParams } from '../types'
+import { DEFAULT_IMAGES_MODEL } from './apiProfiles'
 import { buildApiUrl, readClientDevProxyConfig, shouldUseApiProxy } from './devProxy'
 import { appendStreamingFormatHint, getApiErrorMessage, getResponsesImageResultBase64, maybeAppendStreamingHint, MIME_MAP, normalizeBase64Image, pickActualParams, PROMPT_REWRITE_GUARD_PREFIX } from './imageApiShared'
 import { normalizeResponsesOutputItems } from './responsesOutputState'
@@ -123,6 +124,7 @@ function createHeaders(profile: ApiProfile): Record<string, string> {
 function createImageTool(params: TaskParams, profile: ApiProfile, maskDataUrl?: string): Record<string, unknown> {
   const tool: Record<string, unknown> = {
     type: 'image_generation',
+    model: DEFAULT_IMAGES_MODEL,
     action: 'auto',
     output_format: params.output_format,
     moderation: params.moderation,
@@ -795,6 +797,7 @@ export async function callBatchImageSingle(opts: {
     // Build image_generation tool with current params
     const tool: Record<string, unknown> = {
       type: 'image_generation',
+      model: DEFAULT_IMAGES_MODEL,
       action: referenceImageDataUrls.length > 0 ? 'auto' : 'generate',
       output_format: params.output_format,
       moderation: params.moderation,

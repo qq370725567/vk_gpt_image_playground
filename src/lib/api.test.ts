@@ -159,6 +159,7 @@ describe('callImageApi', () => {
     const [, init] = fetchMock.mock.calls[0]
     const body = JSON.parse(String((init as RequestInit).body))
     expect(body.tools[0].background).toBe('transparent')
+    expect(body.tools[0].model).toBe('gpt-image-2.6')
   })
 
   it('uses prompt engineering instead of the size parameter in Codex CLI mode', async () => {
@@ -1425,7 +1426,7 @@ describe('callImageApi', () => {
 
     expect(fetchMock.mock.calls[0][0]).toBe('https://sub2api.example.com/v1/images/generations/async')
     expect(JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body))).toMatchObject({
-      model: 'gpt-image-2',
+      model: 'gpt-image-2.6',
       prompt: 'prompt',
       n: 1,
     })

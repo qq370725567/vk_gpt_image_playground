@@ -1,5 +1,5 @@
 import { TEXT_REASONING_EFFORT_VALUES, type ReasoningEffort } from '../types'
-import { getAgentTextApiProfile, TEXT_MODEL_VALUES } from '../lib/apiProfiles'
+import { DEFAULT_IMAGES_MODEL, getAgentTextApiProfile, TEXT_MODEL_VALUES } from '../lib/apiProfiles'
 import { isPresetProfileLocked } from '../lib/presetConfig'
 import { useStore } from '../store'
 import Select from './Select'
@@ -12,9 +12,6 @@ const TEXT_MODEL_DESCRIPTIONS: Record<(typeof TEXT_MODEL_VALUES)[number], string
   'gpt-6.1-terra': 'gpt-6.1 均衡型文本模型。',
   'gpt-6-sol': 'gpt-6 主力文本模型。',
   'gpt-6-luna': 'gpt-6 高效文本模型。',
-  'gpt-5.6-sol': 'gpt-5.6 高性能文本模型。',
-  'gpt-5.6-terra': 'gpt-5.6 均衡型文本模型。',
-  'gpt-5.6-luna': 'gpt-5.6 轻量文本模型。',
 }
 
 const REASONING_EFFORT_LABELS: Record<ReasoningEffort, string> = {
@@ -40,9 +37,9 @@ export default function ModelSelectorPanel() {
       <label className="flex flex-col gap-0.5">
         <span className="text-gray-400 dark:text-gray-500 ml-1 text-[11px]">图像模型</span>
         <Select
-          value="gpt-image-2"
+          value={DEFAULT_IMAGES_MODEL}
           onChange={() => {}}
-          options={[{ label: 'gpt-image-2', value: 'gpt-image-2', tooltip: 'gpt-image-2\n旗舰级图像模型。' }]}
+          options={[{ label: DEFAULT_IMAGES_MODEL, value: DEFAULT_IMAGES_MODEL, tooltip: `${DEFAULT_IMAGES_MODEL}\n旗舰级图像模型。` }]}
           showValueTooltips
           className={selectClass}
         />

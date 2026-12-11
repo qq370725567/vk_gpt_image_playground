@@ -112,6 +112,21 @@ describe('persisted state codec', () => {
     expect(migratePersistedState('invalid', 1)).toBe('invalid')
   })
 
+  it('升级内置配置的旧默认模型并保留自定义配置', () => {
+    const [image, text] = DEFAULT_SETTINGS.profiles
+    const profiles = [
+      { ...image, model: 'gpt-image-2', apiKey: 'saved-key' },
+      { ...text, model: 'gpt-5.6-sol' },
+      { ...image, id: 'custom-image', model: 'gpt-image-2' },
+    ]
+    const migrated = migratePersistedState({ settings: { ...DEFAULT_SETTINGS, profiles, textModel: 'gpt-5.6-luna' } }, 2)
+    const settings = normalizePersistedState(migrated, fallback())!.state.settings
+    expect(settings.model).toBe('gpt-image-2.6')
+    expect(settings.apiKey).toBe('saved-key')
+    expect(settings.textModel).toBe(DEFAULT_SETTINGS.textModel)
+    expect(settings.profiles.map((profile) => profile.model)).toEqual([image.model, text.model, 'gpt-image-2'])
+  })
+
   it('normalizes legacy conversations, active ID, and top-level Agent draft fallback', () => {
     const result = normalizePersistedState({
       settings: DEFAULT_SETTINGS,

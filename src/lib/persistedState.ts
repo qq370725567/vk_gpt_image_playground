@@ -1,5 +1,5 @@
 import type { AgentConversation, AgentInputDraft, AppMode, AppSettings, FavoriteCollection, InputImage, MaskDraft, TaskParams } from '../types'
-import { normalizeSettings } from './apiProfiles'
+import { DEFAULT_OPENAI_PROFILE_ID, DEFAULT_RESPONSES_MODEL, DEFAULT_RESPONSES_MODELS, DEFAULT_TEXT_PROFILE_ID, createDefaultOpenAIProfile, normalizeSettings } from './apiProfiles'
 import { normalizeAgentConversations } from './agentConversationState'
 import { ensureDefaultFavoriteCollection, normalizeFavoriteCollections, resolveDefaultFavoriteCollectionId } from './favoriteState'
 import { cleanStaleAgentInputDrafts, getPersistableAgentInputDrafts, isEmptyAgentInputDraft, normalizeAgentInputDraft, normalizeAgentInputDrafts, normalizeAgentInputDraftsByKey, saveGalleryInputDraft } from './inputDraftState'
@@ -123,12 +123,26 @@ export function createPersistedState(state: PersistedStateSource, includeLegacyA
   }
 }
 
-export function migratePersistedState(persistedState: unknown, _version?: number): unknown {
+export function migratePersistedState(persistedState: unknown, version = 0): unknown {
   if (!isRecord(persistedState)) return persistedState
-  return {
+  const migrated = {
     ...persistedState,
     agentConversations: stripPersistedAgentConversations(persistedState.agentConversations),
   }
+  if (version >= 3 || !isRecord(persistedState.settings)) return migrated
+
+  const settings = normalizeSettings(persistedState.settings)
+  const profiles = settings.profiles.map((profile) => {
+    if (profile.provider !== 'openai') return profile
+    if (profile.id === DEFAULT_OPENAI_PROFILE_ID && profile.apiMode === 'images' && profile.model === 'gpt-image-2') {
+      return { ...profile, model: createDefaultOpenAIProfile().model }
+    }
+    if (profile.id === DEFAULT_TEXT_PROFILE_ID && profile.apiMode === 'responses' && DEFAULT_RESPONSES_MODELS.includes(profile.model)) {
+      return { ...profile, model: DEFAULT_RESPONSES_MODEL }
+    }
+    return profile
+  })
+  return { ...migrated, settings: normalizeSettings({ ...settings, profiles }) }
 }
 
 export function normalizePersistedState(

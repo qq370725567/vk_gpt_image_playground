@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-**基于 OpenAI gpt-image-2 API 的图片生成与编辑工具**
+**基于 OpenAI gpt-image-2.6 API 的图片生成与编辑工具**
 
 提供简洁精美的 Web UI，支持 OpenAI / OpenAI 兼容接口、sub2api（异步）、fal.ai 与可导入的自定义 HTTP 供应商。<br>
 支持文本生图、参考图与遮罩编辑，数据纯本地化存储，带来流畅的历史记录与参数管理体验。
@@ -35,8 +35,8 @@
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | 🔑 **API Key 配置引导**           | 首次使用弹出引导弹窗，快速配置 API Key，并且自动从 sub2api 站点识别用户创建的 API Key                                                                          | 原版需手动进入高级设置，上手门槛高       |
 | 🔀 **图片/文本 API Key 独立设置** | 简易配置弹窗可开启「分别设置图像模型和文本模型的 API Key」，两个独立输入框 + 各自 sub2api 下拉                                                                 | 图像和文本支持分开独立设置不同的 API Key |
-| 🎛️ **模型选择面板**               | 右下角可切换 Agent 文本模型，默认选中列表中的第一个模型。列表包含 `gpt-6.2-astra`、`gpt-6.2-sol` 等模型，悬停可查看简短介绍。图像模型固定为 `gpt-image-2` | 原版文本模型需要自己输入，不能选择       |
-| 🌐 **文本模型前缀可配置**         | 环境变量 `VITE_DEFAULT_TEXT_MODEL_PREFIX`（如 `openai` → 请求发送 `openai/gpt-5.6-sol`；不设置则发送裸模型名）                                                 | 原版无法设置前缀                         |
+| 🎛️ **模型选择面板**               | 右下角可切换 Agent 文本模型，默认选中列表中的第一个模型。列表包含 `gpt-6.2-astra`、`gpt-6.2-sol` 等模型，悬停可查看简短介绍。图像模型固定为 `gpt-image-2.6` | 原版文本模型需要自己输入，不能选择       |
+| 🌐 **文本模型前缀可配置**         | 环境变量 `VITE_DEFAULT_TEXT_MODEL_PREFIX`（如 `openai` → 请求发送 `openai/gpt-6.2-sol`；不设置则发送裸模型名）                                                 | 原版无法设置前缀                         |
 
 ---
 
@@ -204,7 +204,7 @@
 | 填写方式 | 说明 | 示例 |
 |------|------|------|
 | **直接填写 API 地址** | 自动创建一个 OpenAI 兼容的默认预置配置（ID 为 `default-openai`）并注入 API URL，其余参数（模型、超时等）使用应用默认值，用户只需补充 API Key。末尾带 `/` 时直接拼接接口，不补 `/v1` 前缀。适合只提供一个配置的部署。后续如需通过 JSON 或链接更新此配置，指定 `id` 为 `default-openai` 即可。 | `https://api.openai.com/v1` |
-| **API 地址 + 查询参数** | 在地址后追加参数，可同时预填 Key、模型等字段。 | `https://api.openai.com/v1?model=gpt-image-2&apiMode=responses` |
+| **API 地址 + 查询参数** | 在地址后追加参数，可同时预填 Key、模型等字段。 | `https://api.openai.com/v1?model=gpt-image-2.6&apiMode=images` |
 | **JSON 配置文件 / 导入链接** | 通过仓库内或本地的 JSON 文件路径（如 `./config.json`）、远程 URL 或含 `?settings=` 参数的导入链接提供完整预置配置，支持预置多个配置（OpenAI 兼容、sub2api（异步）、fal.ai 或自定义供应商）。 | 详见 [预置配置 JSON 格式](#preset-config-json) |
 
 **环境变量一览**
@@ -248,7 +248,7 @@ VITE_DEFAULT_API_URL=https://api.openai.com/v1
 
 点击上方按钮导入仓库即可，Vercel 会自动执行构建并部署静态文件。添加或修改环境变量后需要重新部署。
 
-**默认文本模型前缀**：设置 `VITE_DEFAULT_TEXT_MODEL_PREFIX=openai` 后，Agent 文本模型请求会自动带上 `openai/` 前缀（如 `openai/gpt-5.6-sol`）；不设置时发送裸模型名（如 `gpt-5.6-sol`）。
+**默认文本模型前缀**：设置 `VITE_DEFAULT_TEXT_MODEL_PREFIX=openai` 后，Agent 文本模型请求会自动带上 `openai/` 前缀（如 `openai/gpt-6.2-sol`）；不设置时发送裸模型名（如 `gpt-6.2-sol`）。
 
 **绑定自定义域名 (国内直连)**：Vercel 默认分配的 `.vercel.app` 域名在国内通常无法直接访问。如果你希望在国内直连访问，请在 Vercel 项目的 **Settings → Domains** 中绑定你自己的域名。
 
@@ -331,7 +331,7 @@ $env:VITE_DEFAULT_API_URL="https://api.openai.com/v1"; npm run deploy:cf
 
 **仅展示默认配置**：构建前设置 `VITE_SHOW_DEFAULT_CONFIG_ONLY=true` 后，如果已配置默认 API URL 或默认代理，前端会禁用“当前配置”和“服务商类型”的下拉切换。通过页面 URL 参数传入的配置只会覆盖当前配置字段，不会新建配置、切换服务商类型或导入自定义服务商；`VITE_DEFAULT_API_URL` 本身仍可使用配置 URL 来定义部署端默认服务商。
 
-**默认文本模型前缀**：设置 `VITE_DEFAULT_TEXT_MODEL_PREFIX=openai` 后，Agent 文本模型请求会自动带上 `openai/` 前缀（如 `openai/gpt-5.6-sol`）；不设置时发送裸模型名（如 `gpt-5.6-sol`）。
+**默认文本模型前缀**：设置 `VITE_DEFAULT_TEXT_MODEL_PREFIX=openai` 后，Agent 文本模型请求会自动带上 `openai/` 前缀（如 `openai/gpt-6.2-sol`）；不设置时发送裸模型名（如 `gpt-6.2-sol`）。
 
 </details>
 
@@ -429,7 +429,7 @@ VITE_DEFAULT_API_URL=https://api.openai.com/v1
 
 **2. 安装依赖并启动**
 
-**默认文本模型前缀**：设置 `VITE_DEFAULT_TEXT_MODEL_PREFIX=openai` 后，Agent 文本模型请求会自动带上 `openai/` 前缀（如 `openai/gpt-5.6-sol`）；不设置时发送裸模型名（如 `gpt-5.6-sol`）。
+**默认文本模型前缀**：设置 `VITE_DEFAULT_TEXT_MODEL_PREFIX=openai` 后，Agent 文本模型请求会自动带上 `openai/` 前缀（如 `openai/gpt-6.2-sol`）；不设置时发送裸模型名（如 `gpt-6.2-sol`）。
 
 ```bash
 npm install
@@ -478,7 +478,7 @@ npm run build
 | `theme` | 页面主题：`dark` 强制深色，`light` 强制浅色；未传或其他值时跟随系统 | `?theme=dark` |
 | `apiUrl` | API Base URL | `?apiUrl=https://api.example.com/v1` |
 | `apiKey` | API Key | `?apiKey=sk-xxxx` |
-| `model` | 模型 ID（未传时按 apiMode 使用默认模型） | `?model=gpt-image-2` |
+| `model` | 模型 ID（未传时按 apiMode 使用默认模型） | `?model=gpt-image-2.6` |
 | `apiMode` | `images` 或 `responses`，默认 `images` | `?apiMode=responses` |
 | `profileName` | 配置名称，默认“URL 参数配置” | `?profileName=我的配置` |
 | `reasoningEffort` | Responses API 推理强度 | `?reasoningEffort=high` |
@@ -543,7 +543,7 @@ https://qq370725567.github.io/vk_gpt_image_playground?apiUrl={address}&apiKey={k
       "description": "使用前请阅读 [接口说明](https://example.com/docs)。",
       "provider": "openai",
       "baseUrl": "https://api.openai.com/v1",
-      "model": "gpt-image-2"
+      "model": "gpt-image-2.6"
     }
   ]
 }
@@ -560,7 +560,7 @@ https://qq370725567.github.io/vk_gpt_image_playground?apiUrl={address}&apiKey={k
       "name": "OpenAI",
       "provider": "openai",
       "baseUrl": "https://api.openai.com/v1",
-      "model": "gpt-image-2",
+      "model": "gpt-image-2.6",
       "isDefault": true
     },
     {
@@ -568,14 +568,14 @@ https://qq370725567.github.io/vk_gpt_image_playground?apiUrl={address}&apiKey={k
       "name": "sub2api 异步",
       "provider": "sb2api-async",
       "baseUrl": "https://api.example.com/v1",
-      "model": "gpt-image-2"
+      "model": "gpt-image-2.6"
     },
     {
       "id": "fal-profile",
       "name": "fal.ai",
       "provider": "fal",
       "baseUrl": "",
-      "model": "openai/gpt-image-2"
+      "model": "openai/gpt-image-2.6"
     }
   ]
 }
@@ -684,7 +684,7 @@ VITE_DEFAULT_API_URL=https://example.com/gpt-image-config.json
       "name": "示例异步任务供应商",
       "provider": "custom-example-task",
       "baseUrl": "https://api.example.com/v1",
-      "model": "gpt-image-2",
+      "model": "gpt-image-2.6",
       "apiMode": "images"
     }
   ]

@@ -1,6 +1,6 @@
 import { fal } from '@fal-ai/client'
 import type { ApiProfile, FalApiResponse, TaskParams } from '../types'
-import { DEFAULT_FAL_BASE_URL } from './apiProfiles'
+import { DEFAULT_FAL_BASE_URL, DEFAULT_FAL_MODEL } from './apiProfiles'
 import {
   assertImageInputPayloadSize,
   assertMaskEditFileSize,
@@ -19,7 +19,7 @@ import {
 const DEFAULT_FAL_IMAGE_SIZE = { width: 1360, height: 1024 }
 
 function mapFalEndpoint(model: string, isEdit: boolean): string {
-  const normalized = model.trim().replace(/^\/+/, '').replace(/\/+$/, '') || 'openai/gpt-image-2'
+  const normalized = model.trim().replace(/^\/+/, '').replace(/\/+$/, '') || DEFAULT_FAL_MODEL
   return isEdit && !normalized.endsWith('/edit') ? `${normalized}/edit` : normalized
 }
 

@@ -365,7 +365,7 @@ curl -H "Authorization: Bearer {JWT}" \
 
 # 用 API Key 调用图像生成（网关）
 curl -H "Authorization: Bearer sk-..." -H "Content-Type: application/json" \
-  -d '{"model": "gpt-image-2", "prompt": "a cat", "n": 1}' \
+  -d '{"model": "gpt-image-2.6", "prompt": "a cat", "n": 1}' \
   "https://{host}/v1/images/generations"
 ```
 

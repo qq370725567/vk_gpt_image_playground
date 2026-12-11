@@ -1,4 +1,5 @@
 import { DEFAULT_STREAM_PARTIAL_IMAGES, type ApiProfile, type CustomProviderDefinition, type CustomProviderPollMapping, type CustomProviderResultMapping, type CustomProviderSubmitMapping, type ImageApiResponse, type ImageResponseItem, type ResponsesApiResponse, type ResponsesOutputItem, type TaskParams } from '../types'
+import { DEFAULT_IMAGES_MODEL } from './apiProfiles'
 import { dataUrlToBlob, imageDataUrlToPngBlob, maskDataUrlToPngBlob } from './canvasImage'
 import { buildApiUrl, readClientDevProxyConfig, shouldUseApiProxy } from './devProxy'
 import {
@@ -133,6 +134,7 @@ function createResponsesImageTool(
 ): Record<string, unknown> {
   const tool: Record<string, unknown> = {
     type: 'image_generation',
+    model: DEFAULT_IMAGES_MODEL,
     action: isEdit ? 'edit' : 'generate',
     output_format: params.output_format,
     moderation: params.moderation,

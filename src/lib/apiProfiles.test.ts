@@ -177,7 +177,7 @@ describe('text model prefix env', () => {
     const { DEFAULT_RESPONSES_MODEL, applyTextModelPrefix } = await import('./apiProfiles')
 
     expect(DEFAULT_RESPONSES_MODEL).toBe(`openai/${TEXT_MODEL_VALUES[0]}`)
-    expect(applyTextModelPrefix('gpt-5.6-terra')).toBe('openai/gpt-5.6-terra')
+    expect(applyTextModelPrefix('gpt-6.1-terra')).toBe('openai/gpt-6.1-terra')
   })
 })
 
@@ -271,13 +271,15 @@ describe('textModel', () => {
   })
 
   it('passes through supported values', () => {
-    for (const value of ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-sol', 'gpt-6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna'] as const) {
+    for (const value of ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-sol', 'gpt-6-luna'] as const) {
       expect(normalizeSettings({ textModel: value }).textModel).toBe(value)
     }
   })
 
   it('falls back to the default for invalid values', () => {
-    expect(normalizeSettings({ textModel: 'openai/gpt-5.6-sol' }).textModel).toBe(DEFAULT_TEXT_MODEL)
+    for (const textModel of ['gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna', 'openai/gpt-6.2-sol']) {
+      expect(normalizeSettings({ textModel }).textModel).toBe(DEFAULT_TEXT_MODEL)
+    }
     expect(normalizeSettings({ textModel: 'gpt-4o' }).textModel).toBe(DEFAULT_TEXT_MODEL)
     expect(normalizeSettings({ textModel: 42 }).textModel).toBe(DEFAULT_TEXT_MODEL)
   })
@@ -342,7 +344,7 @@ describe('getEffectiveAgentTextProfile', () => {
   })
 
   it('does not mutate the underlying profile', () => {
-    const settings = buildSettings('gpt-5.6-sol')
+    const settings = buildSettings('gpt-6.2-sol')
     const before = settings.profiles.find((profile) => profile.id === DEFAULT_TEXT_PROFILE_ID)!.model
     getEffectiveAgentTextProfile(settings)
     expect(settings.profiles.find((profile) => profile.id === DEFAULT_TEXT_PROFILE_ID)!.model).toBe(before)

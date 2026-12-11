@@ -28,7 +28,7 @@ describe('ModelSelectorPanel', () => {
 
     const triggers = container.querySelectorAll('.cursor-pointer')
     act(() => triggers[0].dispatchEvent(new MouseEvent('mouseover', { bubbles: true })))
-    expect(document.body.textContent).toContain('gpt-image-2\n旗舰级图像模型')
+    expect(document.body.textContent).toContain('gpt-image-2.6\n旗舰级图像模型')
 
     act(() => triggers[0].dispatchEvent(new MouseEvent('mouseout', { bubbles: true })))
     act(() => triggers[1].dispatchEvent(new MouseEvent('click', { bubbles: true })))

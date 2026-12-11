@@ -154,6 +154,7 @@ describe('callAgentResponsesApi', () => {
     const [, init] = fetchMock.mock.calls[0]
     const body = JSON.parse(String((init as RequestInit).body))
     expect(body.tools[0].input_image_mask).toEqual({ image_url: 'data:image/png;base64,bWFzaw==' })
+    expect(body.tools[0].model).toBe('gpt-image-2.6')
   })
 
   it('requires resolution in Agent prompts and omits the Codex CLI size parameter', async () => {
